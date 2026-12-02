@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>오이 설정</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <h1>🥒 오이 설정</h1>
+
+  <section id="perm" class="banner" hidden>
+    <b>창 위에 앉으려면 「손쉬운 사용」 권한이 필요해요</b>
+    <p>시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 <b>오이</b>를 켜 주세요. 허용 전에는 오른쪽 아래 구석에 앉아 있어요.</p>
+    <button id="bPerm" class="primary">손쉬운 사용 열기</button>
+  </section>
+
+  <section class="card">
+    <div class="lab">구글 캘린더</div>
+    <div id="calState" class="cal"></div>
+    <div id="calErr" class="err" hidden></div>
+    <div class="row-btns">
+      <button id="bLogin" class="primary">구글 계정 연결</button>
+      <button id="bSync">지금 동기화</button>
+      <button id="bLogout">연결 해제</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="lab">알림 시점 <span class="val" id="leadVal"></span></div>
+    <input type="range" id="lead" min="10" max="180" step="5">
+    <div class="hint">초 단위로 고릅니다. 자리에서 회의실까지 10~20초 기준.</div>
+  </section>
+
+  <section class="card">
+    <label class="lab">화상 회의도 같은 강도로 알림 <input type="checkbox" id="online" class="tog"></label>
+    <div class="hint">끄면 화상 회의는 뛰어다니지 않고 OS 알림만 띄워요.</div>
+    <hr>
+    <label class="lab">회의실 위치 알려 주기 <input type="checkbox" id="room" class="tog"></label>
+    <div class="hint">캘린더 일정의 예약 회의실 · 장소 칸에서 읽어 말풍선과 알림에 보여 줘요.</div>
+  </section>
+
+  <section class="card">
+    <div class="lab">평소 자리</div>
+    <div class="seg" id="pos">
+      <button data-v="window">맨 앞 창 위</button><button data-v="corner">오른쪽 아래</button><button data-v="drag">끌어다 놓기</button>
+    </div>
+    <div class="hint" id="posHint"></div>
+    <hr>
+    <div class="lab">오이지 크기 <span class="val" id="scaleVal"></span></div>
+    <input type="range" id="scale" min="0.6" max="1.6" step="0.1">
+    <div class="ticks"><span>작게</span><span>보통</span><span>크게</span></div>
+  </section>
+
+  <section class="card">
+    <label class="lab">컴퓨터를 켜면 오이 실행 <input type="checkbox" id="login" class="tog"></label>
+    <hr>
+    <button id="bTest" class="wide">테스트 알림 보기</button>
+    <div class="hint">설정한 시점대로 몇 초 뒤 「테스트 회의」 알림이 시작돼요.</div>
+  </section>
+
+  <footer id="foot"></footer>
+  <script src="settings.js"></script>
+</body>
+</html>

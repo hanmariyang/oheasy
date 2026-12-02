@@ -1,0 +1,34 @@
+{
+  "name": "oheasy",
+  "productName": "Oheasy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "회의 직전에 바탕화면의 오이지가 뛰어다니며 알려 주는 일정 알림 앱",
+  "author": "oheasy contributors",
+  "license": "MIT",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/make-icons.mjs",
+    "dist:mac": "npm run build && electron-builder --mac --publish never",
+    "dist:win": "npm run build && electron-builder --win --publish never",
+    "release:mac": "bash scripts/release-mac.sh"
+  },
+  "dependencies": {
+    "koffi": "^2.16.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "electron": "^44.11.6",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}
