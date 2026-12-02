@@ -51,10 +51,12 @@ OHEASY_TEST_ALERT=1 npm start   # 10초 뒤 테스트 알림
 
 ```bash
 npm run icons        # 아이콘 다시 그리기 (바꿨을 때만)
-npm run dist:mac     # release/ 에 dmg (arm64 · x64). Developer ID 인증서가 키체인에 있으면 서명
-npm run release:mac  # 서명 + 공증 + 스테이플 (공증 자격증명 필요)
+npm run dist:mac     # release/ 에 dmg (arm64 · x64). 서명 · 공증 없음 (내 맥에서 시험용)
+npm run release:mac  # Developer ID 서명 + 공증 + 스테이플한 dmg (키체인 암호 창 없음)
 npm run dist:win     # release/ 에 NSIS 설치 파일 (x64 · arm64). macOS 에서도 만들 수 있다
 ```
+
+`release:mac` 은 키체인을 쓰지 않습니다. 팀의 Developer ID 인증서를 애플 서버에서 빌려 서명하고(Xcode 클라우드 서명), 공증은 App Store Connect API 키로 받습니다. 필요한 것은 `~/.appstoreconnect/private_keys/AuthKey_<ID>.p8`(Admin 역할) 과 `~/.appstoreconnect/issuer_id.txt` 뿐입니다. 자세한 단계는 `scripts/release-mac.sh` 머리 주석에 있습니다.
 
 ## 구조
 
